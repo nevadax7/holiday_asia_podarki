@@ -333,7 +333,28 @@ button{ font-family: inherit; }
   opacity: 0.85;
   transition: transform 200ms ease, opacity 200ms ease, box-shadow 260ms ease;
 }
-.reel-card--grand{ box-shadow: inset 0 0 0 2px rgba(215,181,109,0.55); }
+.reel-card--grand{
+  border: 3px solid rgba(231,198,116,0.98);
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,0.8),
+    0 0 24px 8px rgba(231,198,116,0.58),
+    0 0 54px 14px rgba(215,181,109,0.28);
+  animation: grandAmbientGlow 2600ms ease-in-out infinite;
+}
+@keyframes grandAmbientGlow{
+  0%, 100%{
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,0.78),
+      0 0 22px 7px rgba(231,198,116,0.52),
+      0 0 48px 12px rgba(215,181,109,0.24);
+  }
+  50%{
+    box-shadow:
+      0 0 0 4px rgba(255,255,255,0.92),
+      0 0 32px 11px rgba(244,215,143,0.76),
+      0 0 70px 20px rgba(215,181,109,0.38);
+  }
+}
 
 .reel-card__media{
   position: absolute;
@@ -366,6 +387,25 @@ button{ font-family: inherit; }
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
+}
+.reel-card__grand-badge{
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,249,226,0.96), rgba(225,185,86,0.96));
+  box-shadow: 0 8px 22px rgba(80,59,12,0.24);
+  color: #5f450d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .reel-card--settle{ animation: settleBounce 640ms ease forwards; }
@@ -412,6 +452,7 @@ button{ font-family: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce){
+  .reel-card--grand{ animation: none; }
   .reel-card--settle{ animation-duration: 1ms; }
   .reel-card--grand-zoom{
     animation: none;
@@ -905,10 +946,10 @@ const GRAND_CELEBRATION_MS = 8500;
 const IDLE_SPEED_PX_PER_SEC = 16;
 
 const PRIZES = [
-  { id: 'spa', title: 'SPA ДЛЯ ДВОИХ', shortTitle: 'SPA', image: 'prize-spa.png', icon: 'spa', weight: 35, grandPrize: false },
-  { id: 'retro', title: 'ПРОГУЛКА НА РЕТРОАВТОМОБИЛЕ', shortTitle: 'РЕТРО', image: 'prize-retro.png', icon: 'retro', weight: 30, grandPrize: false },
-  { id: 'voyage', title: 'СЕМЕЙНЫЙ ВОЯЖ', shortTitle: 'ВОЯЖ', image: 'prize-voyage.png', icon: 'voyage', weight: 25, grandPrize: false },
-  { id: 'week', title: 'НЕДЕЛЯ ОТДЫХА — 8 ДНЕЙ / 7 НОЧЕЙ', shortTitle: 'НЕДЕЛЯ', image: 'prize-week.png', icon: 'week', weight: 10, grandPrize: true }
+  { id: 'spa', title: 'SPA ДЛЯ ДВОИХ', shortTitle: 'SPA', image: 'prize-spa.png?v=real-20261209', icon: 'spa', weight: 35, grandPrize: false },
+  { id: 'retro', title: 'ПРОГУЛКА НА РЕТРОАВТОМОБИЛЕ', shortTitle: 'РЕТРО', image: 'prize-retro.png?v=real-20261209', icon: 'retro', weight: 30, grandPrize: false },
+  { id: 'voyage', title: 'СЕМЕЙНЫЙ ВОЯЖ', shortTitle: 'ВОЯЖ', image: 'prize-voyage.png?v=real-20261209', icon: 'voyage', weight: 25, grandPrize: false },
+  { id: 'week', title: 'НЕДЕЛЯ ОТДЫХА — 8 ДНЕЙ / 7 НОЧЕЙ', shortTitle: 'НЕДЕЛЯ', image: 'prize-week.png?v=real-20261209', icon: 'week', weight: 10, grandPrize: true }
 ];
 
 const LOGO_IMAGE = 'logo.png';
@@ -1087,6 +1128,7 @@ class ReelEngine {
     card.dataset.prizeId = prize.id;
     card.innerHTML =
       '<div class="reel-card__media" data-media-pending="1" data-image="' + prize.image + '" data-icon="' + prize.icon + '"></div>' +
+      (prize.grandPrize ? '<div class="reel-card__grand-badge">Главный подарок</div>' : '') +
       '<div class="reel-card__label">' + prize.title + '</div>';
     return card;
   }
